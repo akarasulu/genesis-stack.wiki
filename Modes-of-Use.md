@@ -60,9 +60,24 @@ A production environment will always provide these services and should have them
 
 > When in development mode, the dev branch is used for your environment and machine definitions. This is merged into your master branch and tested in a staging area before being released to live production environments.
 
+To facilitate development a Vagrantfile is included to launch a virtual machine with all the required services installed. It's what actually builds the images and ISO installers. 
+
+### Overrides and Substitutions
+
+We realized early that environments need be version controlled on their own separate from genesis-stack. Users will store their environment and machine definitions in their own version control projects. No one wants to be constantly changing settings while switching from development to production and having the version control system have to constantly churn between values. Even a dev branch will be shared by multiple users so there needs to be additional customization. 
+
+Over all settings in the settings.yml and environment settings in the environment.yml for each environment can be overridden using personal environment settings in the user's home directory under the root: `$HOME/.genesis-stack/`. `$HOME/.genesis-stack/settings.yml`, provides overrides for genesis-stack itself. A parallel hierarchy is used so just start this off by just copying your environments into the `$HOME/.genesis-stack/environments` directory and make modifications to personalize in there.
+
+Sometimes these overrides don't help either especially while roaming. Then you have to change your settings from place to place. We added substitution variables to take the place of hardwired values that can be used in the environment.yml: although you can use these in your main environment settings file, they're mainly meant for personalized overrides. The mock environment uses them in the main environment configuration because its not meant for production. The substitution variables are:
+
+- **$local** use the local machine's value for this field
+- **$vm** use the virtual machine's value for this field
+
+With substitutions and personal overrides you don't have to keep changing your environment configurations to keep developing and testing changes and adding new machine types into your stack. 
+
 # QA Mode
 
-
+Here the dev branch is merged into the master, and an identical to production environment **SHOULD** be used to test the images. 
 
 # Production Mode
 
